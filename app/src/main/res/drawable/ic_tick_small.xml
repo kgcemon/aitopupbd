@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="16dp"
+    android:height="16dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+
+    <!-- Tick shape -->
+    <path
+        android:fillColor="#4CAF50"
+        android:pathData="M20.285,6.709c0.391,0.391 0.391,1.023 0,1.414l-11,11c-0.391,0.391 -1.023,0.391 -1.414,0l-5-5c-0.391,-0.391 -0.391,-1.023 0,-1.414s1.023,-0.391 1.414,0l4.293,4.293l10.293,-10.293c0.391,-0.391 1.023,-0.391 1.414,0z"/>
+</vector>

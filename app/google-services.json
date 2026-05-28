@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "869998116119",
+    "project_id": "gamezobd-bdd8f",
+    "storage_bucket": "gamezobd-bdd8f.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:869998116119:android:5fd0b9753b5d2ebad44b52",
+        "android_client_info": {
+          "package_name": "com.gamebazar.topup"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBE2BTjqLaFZvWYNepsWdL-e2SqF5HHOwQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

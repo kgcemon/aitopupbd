@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:padding="20dp"
+    android:layout_margin="16dp"
+    android:background="@drawable/bg_dialog"
+    android:gravity="center">
+
+    <!-- Product Image -->
+    <androidx.cardview.widget.CardView
+        android:layout_width="120dp"
+        android:layout_height="120dp"
+        android:elevation="8dp"
+        app:cardCornerRadius="16dp"
+        app:cardUseCompatPadding="true"
+        app:cardPreventCornerOverlap="true"
+        app:cardBackgroundColor="@android:color/white">
+
+        <ImageView
+            android:id="@+id/productImg"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scaleType="centerCrop"
+            android:src="@drawable/placeholder" />
+
+    </androidx.cardview.widget.CardView>
+
+    <!-- Success Title -->
+    <TextView
+        android:id="@+id/titleTv"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="✅ Order Placed Successfully!"
+        android:textSize="22sp"
+        android:textStyle="bold"
+        android:textColor="@color/black"
+        android:layout_marginTop="20dp"
+        android:gravity="center" />
+
+    <!-- Order Info Container -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:orientation="vertical"
+        android:padding="12dp"
+        android:elevation="2dp">
+
+        <!-- Order ID -->
+        <TextView
+            android:id="@+id/orderIdTv"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Order ID: #12345"
+            android:textSize="15sp"
+            android:textStyle="bold"
+            android:textColor="@color/black"
+            android:layout_marginBottom="6dp" />
+
+        <!-- Product Name -->
+        <TextView
+            android:id="@+id/productNameTv"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Product: Diamond Top Up"
+            android:textSize="15sp"
+            android:textColor="@color/black"
+            android:layout_marginBottom="6dp" />
+
+        <!-- Player ID -->
+        <TextView
+            android:id="@+id/playerIdTv"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Player ID: 6565556"
+            android:textSize="14sp"
+            android:layout_marginBottom="6dp" />
+
+        <!-- Email -->
+        <TextView
+            android:id="@+id/emailTv"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Email: user@email.com"
+            android:textSize="14sp"
+            android:layout_marginBottom="6dp" />
+
+        <!-- Transaction ID -->
+        <TextView
+            android:id="@+id/transactionTv"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Transaction ID: TXN75577"
+            android:textSize="14sp"
+            android:layout_marginBottom="6dp" />
+
+        <!-- Payment Number -->
+        <TextView
+            android:id="@+id/numberTv"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Payment Number: 01305346507"
+            android:textSize="14sp"
+            android:layout_marginBottom="6dp" />
+
+        <!-- Created At -->
+        <TextView
+            android:id="@+id/cretedAtTv"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Created At: 2025-09-21 06:43:31"
+            android:textSize="14sp"
+             />
+    </LinearLayout>
+
+    <!-- OK Button -->
+    <Button
+        android:id="@+id/okBtn"
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:text="OK"
+        android:textColor="@android:color/white"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        android:textAllCaps="false"
+        android:layout_marginTop="20dp"
+        android:background="@drawable/bg_button_rounded" />
+
+</LinearLayout>
