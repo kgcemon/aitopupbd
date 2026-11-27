@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Website footer (navy plate), stacked as on a phone. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_footer"
+    android:orientation="vertical">
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="2dp"
+        android:background="#E5E7EB" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingStart="20dp"
+        android:paddingTop="20dp"
+        android:paddingEnd="20dp"
+        android:paddingBottom="32dp">
+
+        <FrameLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_footer_logo"
+            android:paddingStart="12dp"
+            android:paddingTop="8dp"
+            android:paddingEnd="12dp"
+            android:paddingBottom="8dp">
+
+            <ImageView
+                android:id="@+id/footerLogo"
+                android:layout_width="176dp"
+                android:layout_height="48dp"
+                android:scaleType="fitCenter" />
+        </FrameLayout>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:fontFamily="@font/bree_serif"
+            android:text="Game Diamond &amp; Membership Top-Up"
+            android:textColor="@color/white"
+            android:textSize="18sp" />
+
+        <TextView
+            android:id="@+id/footerTagline"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/hind_siliguri"
+            android:textColor="#BBB8B8"
+            android:textSize="14sp" />
+
+        <TextView
+            style="@style/FooterTitle"
+            android:text="Notice" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            android:fontFamily="@font/hind_siliguri"
+            android:lineSpacingExtra="3dp"
+            android:text="মা-বাবা বা ফ্যামিলির কারো ফোন থেকে না বলে টাকা পাঠিয়ে টপ-আপ করলে তার অ্যাকাউন্ট স্থায়ীভাবে ব্লক করে দেওয়া হবে এবং তার বিরুদ্ধে আইনগত ব্যাবস্থা নেওয়া হবে।"
+            android:textColor="#BBB8B8"
+            android:textSize="14sp" />
+
+        <TextView
+            android:id="@+id/footerWhatsappLine"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/hind_siliguri"
+            android:textColor="#BBB8B8"
+            android:textSize="14sp" />
+
+        <LinearLayout
+            android:id="@+id/footerWhatsappCard"
+            style="@style/FooterCard"
+            android:layout_marginTop="16dp">
+
+            <TextView style="@style/FooterCardTitle" android:text="Whatsapp HelpLine ✔" />
+            <TextView style="@style/FooterCardSub" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/footerTelegramCard"
+            style="@style/FooterCard">
+
+            <TextView style="@style/FooterCardTitle" android:text="Telegram HelpLine ✔" />
+            <TextView style="@style/FooterCardSub" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/footerFacebookCard"
+            style="@style/FooterCard"
+            android:visibility="gone">
+
+            <TextView style="@style/FooterCardTitle" android:text="Facebook HelpLine ✔" />
+            <TextView style="@style/FooterCardSub" />
+        </LinearLayout>
+
+        <TextView
+            style="@style/FooterTitle"
+            android:text="Support Center" />
+
+        <TextView android:id="@+id/footerHome" style="@style/FooterLink" android:text="Home" />
+        <TextView android:id="@+id/footerTopup" style="@style/FooterLink" android:text="TopUp" />
+        <TextView android:id="@+id/footerBlog" style="@style/FooterLink" android:text="Blog" />
+        <TextView android:id="@+id/footerContact" style="@style/FooterLink" android:text="Contact Us" />
+
+        <TextView
+            style="@style/FooterTitle"
+            android:text="Contact" />
+
+        <TextView
+            android:id="@+id/footerEmail"
+            style="@style/FooterLink" />
+    </LinearLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="2dp"
+        android:background="@drawable/bg_footer_line" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <TextView
+            android:id="@+id/footerLegal"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="8dp"
+            android:fontFamily="@font/hind_siliguri_bold"
+            android:gravity="center"
+            android:lineSpacingExtra="6dp"
+            android:textColor="#D1B1B1B1"
+            android:textColorLink="#D1B1B1B1"
+            android:textSize="14sp" />
+
+        <TextView
+            android:id="@+id/footerDisclaimer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            android:fontFamily="@font/hind_siliguri"
+            android:gravity="center"
+            android:lineSpacingExtra="2dp"
+            android:textColor="#9A9A9A"
+            android:textSize="12sp" />
+
+        <TextView
+            android:id="@+id/footerCopyright"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:fontFamily="@font/bree_serif"
+            android:gravity="center"
+            android:letterSpacing="0.03"
+            android:textColor="#B1B1B1"
+            android:textColorLink="@color/white"
+            android:textSize="14sp" />
+    </LinearLayout>
+</LinearLayout>

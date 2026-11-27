@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ripple android:color="@color/grey_font" xmlns:android="http://schemas.android.com/apk/res/android">
+<!-- Selected package / payment: primary-50 fill with a primary border, as on the website. -->
+<ripple android:color="@color/primary_100" xmlns:android="http://schemas.android.com/apk/res/android">
     <item>
         <shape android:shape="rectangle">
-            <solid android:color="#4CAF50"/>
-            <stroke android:color="@color/grey_font"
-                android:width="@dimen/_1sdp"/>
-            <corners android:radius="@dimen/_4sdp"/>
+            <solid android:color="@color/primary_50"/>
+            <stroke android:color="@color/parent_color" android:width="2dp"/>
+            <corners android:radius="@dimen/_6sdp"/>
         </shape>
     </item>
 </ripple>

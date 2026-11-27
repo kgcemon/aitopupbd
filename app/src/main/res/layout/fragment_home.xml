@@ -1,126 +1,214 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<!-- Mirrors gamezobd.com's home page (signed-out view): notice bar, banner
+     slider, social buttons, product sections, recent orders, footer. -->
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/scroll"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@color/main_bg"
+    android:fillViewport="true"
     tools:context=".fragments.HomeFragment">
 
-    <androidx.core.widget.NestedScrollView
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        android:clipToPadding="false"
-        android:fillViewport="true"
-        android:paddingBottom="16dp"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent">
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
 
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:orientation="vertical">
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="8dp">
 
-            <androidx.constraintlayout.widget.ConstraintLayout
+            <!-- Notice bar -->
+            <LinearLayout
+                android:id="@+id/noticeBar"
                 android:layout_width="match_parent"
-                android:layout_height="match_parent">
-
-                <androidx.cardview.widget.CardView
-                    android:id="@+id/cardView"
-                    android:layout_width="match_parent"
-                    android:layout_height="@dimen/_120sdp"
-                    android:layout_marginStart="@dimen/_12sdp"
-                    android:layout_marginTop="@dimen/_12sdp"
-                    android:layout_marginEnd="@dimen/_12sdp"
-                    app:cardBackgroundColor="@color/white"
-                    app:cardCornerRadius="8dp"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="parent">
-
-                    <com.denzcoskun.imageslider.ImageSlider
-                        android:id="@+id/image_slider"
-                        android:layout_width="match_parent"
-                        android:layout_height="match_parent"
-                        app:iss_auto_cycle="true"
-                        app:iss_delay="1000"
-                        app:iss_error_image="@drawable/default_error"
-                        app:iss_period="1000"
-                        app:iss_placeholder="@drawable/placeholder"
-                        app:iss_text_align="CENTER" />
-
-                </androidx.cardview.widget.CardView>
+                android:layout_height="38dp"
+                android:background="@drawable/bg_notice_bar"
+                android:elevation="1dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:visibility="gone">
 
                 <LinearLayout
-                    android:id="@+id/noDataLi"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:gravity="center"
-                    android:orientation="vertical"
-                    android:padding="@dimen/_10sdp"
-                    android:visibility="visible"
-                    app:layout_constraintBottom_toBottomOf="parent"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@+id/cardView">
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:background="@drawable/bg_notice_label"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingStart="12dp"
+                    android:paddingEnd="12dp">
 
-                    <ImageView
-                        android:layout_width="@dimen/_60sdp"
-                        android:layout_height="@dimen/_60sdp"
-                        android:padding="@dimen/_3sdp"
-                        android:src="@drawable/logo" />
+                    <FrameLayout
+                        android:layout_width="10dp"
+                        android:layout_height="10dp">
+
+                        <View
+                            android:id="@+id/noticePing"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:background="@drawable/bg_circle_white"
+                            android:alpha="0.75" />
+
+                        <View
+                            android:layout_width="8dp"
+                            android:layout_height="8dp"
+                            android:layout_gravity="center"
+                            android:background="@drawable/bg_notice_dot" />
+                    </FrameLayout>
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="@dimen/_5sdp"
-                        android:fontFamily="@font/montserrat_medium"
-                        android:text="Please Wait"
-                        android:textColor="@color/black"
-                        android:textSize="@dimen/_11sdp" />
-
-                    <Button
-                        android:id="@+id/refreshBtn"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="@dimen/_12sdp"
-                        android:backgroundTint="@color/parent_color"
-                        android:fontFamily="@font/montserrat"
-                        android:text="Refresh"
-                        android:visibility="gone"
-                        android:textColor="@color/white" />
-
+                        android:layout_marginStart="8dp"
+                        android:fontFamily="@font/hind_siliguri_bold"
+                        android:letterSpacing="0.08"
+                        android:text="NOTICE"
+                        android:textColor="@color/white"
+                        android:textSize="11sp" />
                 </LinearLayout>
 
+                <FrameLayout
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1">
+
+                    <TextView
+                        android:id="@+id/noticeTv"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:ellipsize="marquee"
+                        android:fontFamily="@font/bree_serif"
+                        android:gravity="center_vertical"
+                        android:marqueeRepeatLimit="marquee_forever"
+                        android:paddingStart="16dp"
+                        android:paddingEnd="16dp"
+                        android:singleLine="true"
+                        android:textColor="#374151"
+                        android:textSize="12sp" />
+
+                    <View
+                        android:layout_width="14dp"
+                        android:layout_height="match_parent"
+                        android:background="@drawable/bg_notice_fade" />
+                </FrameLayout>
+
+                <FrameLayout
+                    android:id="@+id/noticeClose"
+                    android:layout_width="28dp"
+                    android:layout_height="28dp"
+                    android:layout_marginEnd="6dp"
+                    android:background="@drawable/bg_circle_primary"
+                    android:contentDescription="বন্ধ করুন">
+
+                    <ImageView
+                        android:layout_width="14dp"
+                        android:layout_height="14dp"
+                        android:layout_gravity="center"
+                        android:src="@drawable/ic_close" />
+                </FrameLayout>
+            </LinearLayout>
+
+            <!-- Banner slider, 21:9 like the website -->
+            <androidx.cardview.widget.CardView
+                android:id="@+id/sliderCard"
+                android:layout_width="match_parent"
+                android:layout_height="160dp"
+                android:layout_marginTop="12dp"
+                android:visibility="gone"
+                app:cardBackgroundColor="@color/white"
+                app:cardCornerRadius="8dp"
+                app:cardElevation="0dp">
+
+                <com.denzcoskun.imageslider.ImageSlider
+                    android:id="@+id/image_slider"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    app:iss_auto_cycle="true"
+                    app:iss_delay="4000"
+                    app:iss_error_image="@drawable/placeholder"
+                    app:iss_indicator_align="CENTER"
+                    app:iss_period="4000"
+                    app:iss_placeholder="@drawable/placeholder"
+                    app:iss_selected_dot="@drawable/bg_dot_active"
+                    app:iss_unselected_dot="@drawable/bg_dot_idle" />
+            </androidx.cardview.widget.CardView>
+
+            <!-- Join Group / Facebook / Whatsapp -->
+            <LinearLayout
+                android:id="@+id/socialRow"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:layout_marginBottom="4dp"
+                android:orientation="horizontal"
+                android:visibility="gone" />
+
+            <!-- Loading / error -->
+            <LinearLayout
+                android:id="@+id/noDataLi"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:paddingTop="48dp"
+                android:paddingBottom="48dp">
+
+                <ProgressBar
+                    android:id="@+id/loadingBar"
+                    android:layout_width="36dp"
+                    android:layout_height="36dp"
+                    android:indeterminateTint="@color/parent_color" />
+
                 <TextView
-                    android:id="@+id/productNameTv"
+                    android:id="@+id/noDataTv"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="@dimen/_12sdp"
-                    android:layout_marginTop="@dimen/_12sdp"
-                    android:fontFamily="@font/montserrat_semibold"
-                    android:text="TOP UP"
-                    android:textColor="@color/black"
-                    android:textSize="@dimen/_11sdp"
-                    android:visibility="gone"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@+id/cardView" />
+                    android:layout_marginTop="10dp"
+                    android:fontFamily="@font/hind_siliguri_medium"
+                    android:text="Please Wait"
+                    android:textColor="#374151"
+                    android:textSize="14sp" />
 
-                <androidx.recyclerview.widget.RecyclerView
-                    android:id="@+id/gameRv"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:padding="@dimen/_4sdp"
-                    android:visibility="gone"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@+id/productNameTv" />
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/refreshBtn"
+                    android:layout_width="wrap_content"
+                    android:layout_height="40dp"
+                    android:layout_marginTop="12dp"
+                    android:background="@drawable/bg_btn_primary"
+                    android:fontFamily="@font/hind_siliguri_bold"
+                    android:paddingStart="24dp"
+                    android:paddingEnd="24dp"
+                    android:text="Refresh"
+                    android:textAllCaps="false"
+                    android:textColor="@color/white"
+                    android:visibility="gone" />
+            </LinearLayout>
 
+            <LinearLayout
+                android:id="@+id/sectionsContainer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
 
-            </androidx.constraintlayout.widget.ConstraintLayout>
-
+            <include
+                android:id="@+id/recentOrders"
+                layout="@layout/layout_recent_orders"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:layout_marginBottom="16dp"
+                android:visibility="gone" />
         </LinearLayout>
-    </androidx.core.widget.NestedScrollView>
 
-</androidx.constraintlayout.widget.ConstraintLayout>
+        <include
+            android:id="@+id/footer"
+            layout="@layout/layout_footer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:visibility="gone" />
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

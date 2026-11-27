@@ -59,7 +59,7 @@ public class ProgressDialogHelper {
         progressBar.setLayoutParams(progressParams);
 
         // Set ProgressBar tint color (#4e7e95)
-        progressBar.getIndeterminateDrawable().setTint(Color.parseColor("#2e2a5d"));
+        progressBar.getIndeterminateDrawable().setTint(Color.parseColor("#1D63E0"));
 
         // Add ProgressBar to FrameLayout
         frameLayout.addView(progressBar);

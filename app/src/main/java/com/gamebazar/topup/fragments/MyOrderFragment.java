@@ -187,4 +187,11 @@ public class MyOrderFragment extends Fragment {
         fetchData();
 
     }
+
+    @Override
+    public void onDestroyView() {
+        // Don't leave this tab's loader stuck on screen if the user switches away mid-request.
+        progressDialogHelper.dismissProgressDialog();
+        super.onDestroyView();
+    }
 }

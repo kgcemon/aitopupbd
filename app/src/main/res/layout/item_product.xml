@@ -1,48 +1,52 @@
-<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Website product tile: 100x100 rounded icon, Bree Serif caption below. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:layout_width="match_parent"
+    android:layout_width="0dp"
     android:layout_height="wrap_content"
-    android:layout_margin="7dp"
-    app:cardBackgroundColor="@color/parent_color"
-    app:cardCornerRadius="@dimen/_8sdp">
+    android:layout_marginBottom="8dp"
+    android:layout_weight="1"
+    android:background="?attr/selectableItemBackground"
+    android:gravity="center_horizontal"
+    android:orientation="vertical">
 
     <androidx.cardview.widget.CardView
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:layout_gravity="center"
-        app:cardCornerRadius="@dimen/_8sdp"
-        android:layout_margin="@dimen/_1sdp"
-        android:gravity="center"
-        android:orientation="vertical">
+        android:layout_width="100dp"
+        android:layout_height="100dp"
+        app:cardBackgroundColor="@android:color/transparent"
+        app:cardCornerRadius="6dp"
+        app:cardElevation="0dp">
 
-        <LinearLayout
+        <ImageView
+            android:id="@+id/itemImageIv"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:background="@drawable/bg_highlight"
-            android:orientation="vertical">
+            android:scaleType="fitCenter" />
 
-            <ImageView
-                android:id="@+id/itemImageIv"
-                android:layout_width="match_parent"
-                android:layout_height="@dimen/_80sdp"
-                android:scaleType="centerCrop" />
-
-
-            <TextView
-            android:id="@+id/itemNameTv"
-                android:padding="@dimen/_3sdp"
-             android:layout_width="match_parent"
-             android:layout_height="wrap_content"
-            android:gravity="center"
+        <TextView
+            android:id="@+id/stockOutTv"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:background="@drawable/bg_stockout_pill"
+            android:fontFamily="@font/hind_siliguri_bold"
+            android:paddingStart="8dp"
             android:paddingTop="4dp"
+            android:paddingEnd="8dp"
             android:paddingBottom="4dp"
-            android:text="Product Name"
-            android:textColor="@color/black"
-            android:textSize="11sp"
-            android:textStyle="bold"
-            android:fontFamily="@font/montserrat_medium" />
-
-
-        </LinearLayout>
+            android:text="Stock Out"
+            android:textColor="@color/white"
+            android:textSize="10sp"
+            android:visibility="gone" />
     </androidx.cardview.widget.CardView>
-</androidx.cardview.widget.CardView>
+
+    <TextView
+        android:id="@+id/itemNameTv"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:fontFamily="@font/bree_serif"
+        android:gravity="center"
+        android:paddingTop="12dp"
+        android:textColor="@color/navy"
+        android:textSize="12sp" />
+</LinearLayout>

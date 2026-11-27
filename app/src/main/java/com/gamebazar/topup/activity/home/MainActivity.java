@@ -18,8 +18,12 @@ import com.gamebazar.topup.R;
 import com.gamebazar.topup.databinding.ActivityMainBinding;
 import com.gamebazar.topup.db.PreferenceManager;
 import com.gamebazar.topup.fragments.HomeFragment;
+import com.gamebazar.topup.helper.insets.SystemBarsHelper;
 import com.gamebazar.topup.fragments.MyOrderFragment;
+import com.bumptech.glide.Glide;
+import com.gamebazar.topup.utilities.api.ApiHelper;
 import com.gamebazar.topup.utilities.common.Constants;
+import com.gamebazar.topup.utilities.common.Links;
 import com.google.firebase.messaging.FirebaseMessaging;
 
 import java.util.Objects;
@@ -33,19 +37,10 @@ public class MainActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        //EdgeToEdge.enable(this);
+        SystemBarsHelper.enable(this);
         binding = ActivityMainBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
-        /*ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
-            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
-            return insets;
-        });*/
-
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-            getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR);
-            getWindow().setStatusBarColor(Color.parseColor("#FFFFFFFF"));
-        }
+        SystemBarsHelper.applyInsets(binding.getRoot());
 
         //inti db
         preferenceManager = new PreferenceManager(MainActivity.this);
@@ -62,21 +57,23 @@ public class MainActivity extends AppCompatActivity {
         //fcm
         FirebaseMessaging.getInstance().getToken().addOnSuccessListener(s -> preferenceManager.putString(Constants.KEY_FCM_TOKEN, s));
 
-        //wp btn
+        //header logo: last one the site sent, else the site's default logo
+        String cachedLogo = preferenceManager.getString(Constants.KEY_LOGO_URL);
+        setLogo(cachedLogo != null && !cachedLogo.isEmpty() ? cachedLogo : ApiHelper.KEY_IMAGE_URL + "images/logo.png");
+
+        //wp btn — admin's support number from the site, old hard-coded one as fallback
         binding.wpBtn.setOnClickListener(v -> {
-            try {
-                String url = "https://api.whatsapp.com/send?phone=+8801650114036";
-                Intent i = new Intent(Intent.ACTION_VIEW);
-                i.setData(Uri.parse(url));
-                startActivity(i);
-            } catch (Exception e) {
-                e.printStackTrace();
-                Toast.makeText(this, "Error: " + e.getMessage(), Toast.LENGTH_SHORT).show();
-            }
+            String number = preferenceManager.getString(Constants.KEY_WHATSAPP);
+            Links.openWhatsapp(this, number != null && !number.isEmpty() ? number : "01650114036");
         });
         //more img
         binding.moreImg.setOnClickListener(this::showPopupMenu);
 
+    }
+
+    public void setLogo(String url) {
+        if (url == null || url.isEmpty() || isDestroyed()) return;
+        Glide.with(this).load(url).into(binding.logoImg);
     }
     private void showPopupMenu(View view) {
         PopupMenu popupMenu = new PopupMenu(this, view);

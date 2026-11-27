@@ -1,132 +1,157 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Website order-success card. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:orientation="vertical"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:padding="20dp"
     android:layout_margin="16dp"
-    android:background="@drawable/bg_dialog"
-    android:gravity="center">
+    android:background="@drawable/bg_card_r12"
+    android:orientation="vertical">
 
-    <!-- Product Image -->
-    <androidx.cardview.widget.CardView
-        android:layout_width="120dp"
-        android:layout_height="120dp"
-        android:elevation="8dp"
-        app:cardCornerRadius="16dp"
-        app:cardUseCompatPadding="true"
-        app:cardPreventCornerOverlap="true"
-        app:cardBackgroundColor="@android:color/white">
-
-        <ImageView
-            android:id="@+id/productImg"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:scaleType="centerCrop"
-            android:src="@drawable/placeholder" />
-
-    </androidx.cardview.widget.CardView>
-
-    <!-- Success Title -->
-    <TextView
-        android:id="@+id/titleTv"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="✅ Order Placed Successfully!"
-        android:textSize="22sp"
-        android:textStyle="bold"
-        android:textColor="@color/black"
-        android:layout_marginTop="20dp"
-        android:gravity="center" />
-
-    <!-- Order Info Container -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
-        android:orientation="vertical"
-        android:padding="12dp"
-        android:elevation="2dp">
+        android:layout_margin="1dp"
+        android:background="@drawable/bg_success_header"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="20dp"
+        android:paddingTop="16dp"
+        android:paddingEnd="20dp"
+        android:paddingBottom="16dp">
 
-        <!-- Order ID -->
-        <TextView
-            android:id="@+id/orderIdTv"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Order ID: #12345"
-            android:textSize="15sp"
-            android:textStyle="bold"
-            android:textColor="@color/black"
-            android:layout_marginBottom="6dp" />
+        <FrameLayout
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="@drawable/bg_circle_primary">
 
-        <!-- Product Name -->
-        <TextView
-            android:id="@+id/productNameTv"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Product: Diamond Top Up"
-            android:textSize="15sp"
-            android:textColor="@color/black"
-            android:layout_marginBottom="6dp" />
+            <ImageView
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:layout_gravity="center"
+                android:src="@drawable/ic_check_white" />
+        </FrameLayout>
 
-        <!-- Player ID -->
-        <TextView
-            android:id="@+id/playerIdTv"
-            android:layout_width="wrap_content"
+        <LinearLayout
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:text="Player ID: 6565556"
-            android:textSize="14sp"
-            android:layout_marginBottom="6dp" />
+            android:layout_marginStart="12dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
 
-        <!-- Email -->
-        <TextView
-            android:id="@+id/emailTv"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Email: user@email.com"
-            android:textSize="14sp"
-            android:layout_marginBottom="6dp" />
+            <TextView
+                android:id="@+id/titleTv"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/hind_siliguri_bold"
+                android:text="অর্ডারটি সফলভাবে সাবমিট হয়েছে!"
+                android:textColor="#1541A0"
+                android:textSize="15sp" />
 
-        <!-- Transaction ID -->
-        <TextView
-            android:id="@+id/transactionTv"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Transaction ID: TXN75577"
-            android:textSize="14sp"
-            android:layout_marginBottom="6dp" />
-
-        <!-- Payment Number -->
-        <TextView
-            android:id="@+id/numberTv"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Payment Number: 01305346507"
-            android:textSize="14sp"
-            android:layout_marginBottom="6dp" />
-
-        <!-- Created At -->
-        <TextView
-            android:id="@+id/cretedAtTv"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Created At: 2025-09-21 06:43:31"
-            android:textSize="14sp"
-             />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/hind_siliguri"
+                android:text="আপনার পেমেন্ট রিভিউ করে অ্যাডমিন কর্তৃক অ্যাপ্রুভ করা হবে।"
+                android:textColor="#6B7280"
+                android:textSize="12sp" />
+        </LinearLayout>
     </LinearLayout>
 
-    <!-- OK Button -->
-    <Button
-        android:id="@+id/okBtn"
+    <LinearLayout
+        android:id="@+id/detailRows"
         android:layout_width="match_parent"
-        android:layout_height="50dp"
-        android:text="OK"
-        android:textColor="@android:color/white"
-        android:textSize="16sp"
-        android:textStyle="bold"
-        android:textAllCaps="false"
-        android:layout_marginTop="20dp"
-        android:background="@drawable/bg_button_rounded" />
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
 
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="6dp"
+            android:background="@drawable/bg_gray_row"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="12dp"
+            android:paddingTop="10dp"
+            android:paddingEnd="12dp"
+            android:paddingBottom="10dp">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:fontFamily="@font/hind_siliguri"
+                android:text="অর্ডার নাম্বার"
+                android:textColor="#6B7280"
+                android:textSize="12sp" />
+
+            <TextView
+                android:id="@+id/orderIdTv"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="monospace"
+                android:textColor="@color/navy"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="#F3F4F6" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <LinearLayout
+            android:id="@+id/helpBtn"
+            android:layout_width="match_parent"
+            android:layout_height="42dp"
+            android:background="@drawable/bg_btn_green"
+            android:gravity="center"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:layout_width="18dp"
+                android:layout_height="18dp"
+                android:src="@drawable/ic_whatsapp_white" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:fontFamily="@font/hind_siliguri_bold"
+                android:text="Help Line"
+                android:textColor="@color/white"
+                android:textSize="15sp" />
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/bg_gray_row"
+            android:fontFamily="@font/hind_siliguri"
+            android:gravity="center"
+            android:padding="12dp"
+            android:text="অর্ডারের স্ট্যাটাস &quot;My Orders&quot; ট্যাবে দেখতে পাবেন।"
+            android:textColor="#4B5563"
+            android:textSize="12sp" />
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/okBtn"
+            android:layout_width="match_parent"
+            android:layout_height="42dp"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/bg_btn_primary"
+            android:fontFamily="@font/hind_siliguri_bold"
+            android:text="OK"
+            android:textAllCaps="false"
+            android:textColor="@color/white"
+            android:textSize="15sp" />
+    </LinearLayout>
 </LinearLayout>

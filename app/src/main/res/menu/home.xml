@@ -2,10 +2,10 @@
 <menu xmlns:android="http://schemas.android.com/apk/res/android">
     <item
         android:id="@+id/home"
-        android:icon="@drawable/ic_menu_home"
+        android:icon="@drawable/ic_nav_home"
         android:title="Home" />
     <item
         android:id="@+id/order"
-        android:icon="@drawable/ic_order"
-        android:title="My Order" />
+        android:icon="@drawable/ic_nav_orders"
+        android:title="My Orders" />
 </menu>

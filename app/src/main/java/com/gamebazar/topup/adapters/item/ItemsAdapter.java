@@ -16,13 +16,13 @@ import com.gamebazar.topup.models.item.ProductItem;
 
 import java.util.List;
 
+/** "Select Recharge" grid — same states as the website: idle, selected (tick), out of stock. */
 public class ItemsAdapter extends RecyclerView.Adapter<ItemsAdapter.ItemViewHolder> {
 
-    private List<ProductItem> items;
-    private Context context;
+    private final List<ProductItem> items;
+    private final Context context;
+    private final ItemListener listener;
     private int selectedPosition = RecyclerView.NO_POSITION;
-
-    private ItemListener listener;
 
     public ItemsAdapter(Context context, List<ProductItem> items, ItemListener listener) {
         this.context = context;
@@ -40,55 +40,52 @@ public class ItemsAdapter extends RecyclerView.Adapter<ItemsAdapter.ItemViewHold
     @Override
     public void onBindViewHolder(@NonNull ItemViewHolder holder, @SuppressLint("RecyclerView") int position) {
         ProductItem item = items.get(position);
-        holder.setData(item);
+        ItemPackageBinding b = holder.binding;
+        b.nameTV.setText(item.name);
+        b.prieTv.setText("৳" + formatTaka(item.price));
 
-        if (selectedPosition == position) {
-            holder.itemView.setBackgroundResource(R.drawable.bg_selected);
+        boolean selected = position == selectedPosition && !item.outOfStock;
+        if (item.outOfStock) {
+            b.optionBox.setBackgroundResource(R.drawable.bg_option_disabled);
+            b.optionBox.setAlpha(0.6f);
+            b.radioDot.setBackgroundResource(R.drawable.bg_dot_gray);
+            b.radioCheck.setVisibility(View.GONE);
+            b.prieTv.setTextColor(0xFF9CA3AF);
+            b.outOfStockTv.setVisibility(View.VISIBLE);
         } else {
-            holder.itemView.setBackgroundResource(R.drawable.bg_normal);
+            b.optionBox.setBackgroundResource(selected ? R.drawable.bg_option_selected : R.drawable.bg_option_normal);
+            b.optionBox.setAlpha(1f);
+            b.radioDot.setBackgroundResource(selected ? R.drawable.bg_dot_primary : R.drawable.bg_dot_gray);
+            b.radioCheck.setVisibility(selected ? View.VISIBLE : View.GONE);
+            b.prieTv.setTextColor(0xFF1650C2);
+            b.outOfStockTv.setVisibility(View.GONE);
         }
 
-        holder.itemView.setOnClickListener(v -> {
-            int previousPosition = selectedPosition;
-            selectedPosition = position;
-
-            // notify old and new position to redraw
-            notifyItemChanged(previousPosition);
+        b.optionBox.setOnClickListener(item.outOfStock ? null : v -> {
+            int previous = selectedPosition;
+            selectedPosition = holder.getBindingAdapterPosition();
+            if (previous != RecyclerView.NO_POSITION) notifyItemChanged(previous);
             notifyItemChanged(selectedPosition);
-
-            if (listener != null) {
-                listener.onItemClicked(item);
-            }
+            if (listener != null) listener.onItemClicked(item);
         });
+        b.optionBox.setClickable(!item.outOfStock);
+    }
+
+    private static String formatTaka(double price) {
+        return price == Math.floor(price) ? String.valueOf((long) price) : String.format(java.util.Locale.US, "%.2f", price);
     }
 
     @Override
     public int getItemCount() {
-        if (items != null){
-            return items.size();
-        } else {
-            return 0;
-        }
-
+        return items != null ? items.size() : 0;
     }
 
-    class ItemViewHolder extends RecyclerView.ViewHolder {
-        ItemPackageBinding binding;
+    static class ItemViewHolder extends RecyclerView.ViewHolder {
+        final ItemPackageBinding binding;
 
-        public ItemViewHolder(@NonNull View itemView) {
+        ItemViewHolder(@NonNull View itemView) {
             super(itemView);
             binding = ItemPackageBinding.bind(itemView);
         }
-        void setData (ProductItem item) {
-            binding.nameTV.setText(item.name);
-            // double price → string
-            double price = item.price;
-            java.text.DecimalFormat df = new java.text.DecimalFormat("#");
-            String formattedPrice = df.format(price);
-
-            binding.prieTv.setText("BDT "+formattedPrice);
-        }
-
     }
 }
-

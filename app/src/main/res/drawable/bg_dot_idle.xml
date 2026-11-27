@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Website carousel indicator: a 12x4 bar. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="#7F090F20"/>
+    <size android:width="12dp" android:height="4dp"/>
+</shape>

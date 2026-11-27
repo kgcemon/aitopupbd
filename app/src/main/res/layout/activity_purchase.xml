@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Mirrors gamezobd.com/topup/[id]/[slug] for a guest: hero, Select Recharge,
+     Account Info, Select one option, Rules, Reviews. -->
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
@@ -8,378 +10,716 @@
     android:background="@color/white"
     tools:context=".activity.purchase.PurchaseActivity">
 
-    <RelativeLayout
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:background="@color/main_bg"
-        app:layout_constraintBottom_toBottomOf="parent"
+    <LinearLayout
+        android:id="@+id/toolbar2"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_header"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="4dp"
+        android:paddingTop="12dp"
+        android:paddingEnd="8dp"
+        android:paddingBottom="12dp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent">
 
-        <androidx.constraintlayout.widget.ConstraintLayout
-            android:layout_width="match_parent"
-            android:layout_height="match_parent">
+        <ImageView
+            android:id="@+id/backImg"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="Back"
+            android:scaleType="center"
+            android:src="@drawable/ic_back" />
 
-            <androidx.appcompat.widget.Toolbar
-                android:id="@+id/toolbar2"
+        <ImageView
+            android:id="@+id/logoImg"
+            android:layout_width="160dp"
+            android:layout_height="44dp"
+            android:layout_marginStart="2dp"
+            android:contentDescription="@string/toolbar_title"
+            android:scaleType="fitStart" />
+    </LinearLayout>
+
+    <View
+        android:id="@+id/brandStripe"
+        android:layout_width="0dp"
+        android:layout_height="2dp"
+        android:background="@drawable/bg_brand_stripe"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/toolbar2" />
+
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/scroll"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:background="@color/main_bg"
+        android:fillViewport="true"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/brandStripe">
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <ProgressBar
+                android:id="@+id/loadingBar"
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="80dp"
+                android:indeterminateTint="@color/parent_color" />
+
+            <LinearLayout
+                android:id="@+id/content"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:background="@color/white"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent">
+                android:orientation="vertical"
+                android:paddingStart="8dp"
+                android:paddingTop="12dp"
+                android:paddingEnd="8dp"
+                android:paddingBottom="24dp"
+                android:visibility="gone">
 
-                <ImageView
-                    android:id="@+id/backImg"
-                    android:layout_width="@dimen/_30sdp"
-                    android:layout_height="@dimen/_30sdp"
-                    android:background="@drawable/bg_ciercale"
-                    android:scaleType="center"
-                    android:src="@drawable/chevron_backward_24dp_ffffff_fill0_wght400_grad0_opsz24"
-                    app:tint="@color/black" />
-
-                <TextView
-                    android:id="@+id/catTv"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="@dimen/_20sdp"
-                    android:layout_marginEnd="@dimen/_8sdp"
-                    android:fontFamily="@font/montserrat_medium"
-                    android:singleLine="true"
-                    android:text="Slug"
-                    android:textColor="@color/black"
-                    android:textSize="@dimen/_12sdp" />
-
-            </androidx.appcompat.widget.Toolbar>
-
-            <androidx.core.widget.NestedScrollView
-                android:layout_width="0dp"
-                android:layout_height="0dp"
-                android:clipToPadding="false"
-                android:fillViewport="true"
-                android:paddingBottom="16dp"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/toolbar2">
-
+                <!-- Hero -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:background="@drawable/bg_hero"
+                    android:elevation="2dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:padding="10dp">
+
+                    <FrameLayout
+                        android:layout_width="78dp"
+                        android:layout_height="78dp"
+                        android:background="@drawable/bg_hero_image"
+                        android:elevation="2dp"
+                        android:padding="6dp">
+
+                        <androidx.cardview.widget.CardView
+                            android:layout_width="64dp"
+                            android:layout_height="64dp"
+                            app:cardBackgroundColor="@color/white"
+                            app:cardCornerRadius="10dp"
+                            app:cardElevation="0dp">
+
+                            <ImageView
+                                android:id="@+id/catImg"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:scaleType="fitCenter" />
+                        </androidx.cardview.widget.CardView>
+                    </FrameLayout>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="12dp"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/slugTv"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/hind_siliguri_semibold"
+                            android:lineSpacingMultiplier="0.95"
+                            android:textColor="#0F172A"
+                            android:textSize="17sp" />
+
+                        <TextView
+                            android:id="@+id/serverTv"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="7dp"
+                            android:background="@drawable/bg_chip"
+                            android:fontFamily="@font/hind_siliguri_semibold"
+                            android:includeFontPadding="false"
+                            android:paddingStart="8dp"
+                            android:paddingTop="4dp"
+                            android:paddingEnd="8dp"
+                            android:paddingBottom="4dp"
+                            android:textColor="@color/parent_color"
+                            android:textSize="11sp" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- 1. Select Recharge -->
+                <LinearLayout
+                    android:id="@+id/rechargeCard"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:background="@drawable/bg_card_r6"
                     android:orientation="vertical">
 
-                    <androidx.cardview.widget.CardView
+                    <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="@dimen/_12sdp"
-                        android:layout_marginTop="@dimen/_12sdp"
-                        android:layout_marginEnd="@dimen/_12sdp"
-                        app:cardBackgroundColor="@color/white"
-                        app:cardCornerRadius="@dimen/_8sdp">
+                        android:gravity="center_vertical"
+                        android:padding="8dp">
 
+                        <TextView style="@style/StepCircle" android:text="1" />
+                        <TextView style="@style/StepTitle" android:text="Select Recharge" />
+                    </LinearLayout>
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:background="#E5E7EB" />
+
+                    <androidx.recyclerview.widget.RecyclerView
+                        android:id="@+id/priceRv"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:nestedScrollingEnabled="false"
+                        android:padding="4dp" />
+                </LinearLayout>
+
+                <!-- 2. Account Info -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:background="@drawable/bg_card_r6"
+                    android:orientation="vertical">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:paddingStart="12dp"
+                        android:paddingEnd="12dp">
+
+                        <TextView style="@style/StepCircle" android:text="2" />
+                        <TextView style="@style/StepTitle" android:text="Account Info" />
+                    </LinearLayout>
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:background="#E5E7EB" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="12dp">
+
+                        <TextView
+                            android:id="@+id/nameTv"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="4dp"
+                            android:fontFamily="@font/hind_siliguri_semibold"
+                            android:textColor="#1F2937"
+                            android:textSize="14sp" />
+
+                        <EditText
+                            android:id="@+id/playerIdEd"
+                            style="@style/FieldInput"
+                            android:importantForAutofill="no"
+                            android:inputType="text" />
+
+                        <!-- Player name check (website PlayerNameCheck); only when admin turned it on for this product -->
                         <LinearLayout
+                            android:id="@+id/nameCheckBox"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:background="@drawable/bg_highlight"
+                            android:layout_marginTop="12dp"
+                            android:background="@drawable/bg_namecheck_gray"
+                            android:gravity="center"
+                            android:minHeight="34dp"
                             android:orientation="horizontal"
-                            android:padding="@dimen/_5sdp">
+                            android:paddingStart="10dp"
+                            android:paddingTop="6dp"
+                            android:paddingEnd="10dp"
+                            android:paddingBottom="6dp"
+                            android:visibility="gone">
 
-                            <androidx.cardview.widget.CardView
-                                android:layout_width="match_parent"
-                                android:layout_height="@dimen/_70sdp"
-                                android:layout_margin="@dimen/_2sdp"
-                                android:layout_weight="2"
-                                app:cardBackgroundColor="@color/white"
-                                app:cardCornerRadius="@dimen/_8sdp">
+                            <ProgressBar
+                                android:id="@+id/nameCheckSpinner"
+                                android:layout_width="14dp"
+                                android:layout_height="14dp"
+                                android:layout_marginEnd="8dp"
+                                android:indeterminateTint="#6B7280"
+                                android:visibility="gone" />
 
-                                <ImageView
-                                    android:id="@+id/catImg"
-                                    android:layout_width="match_parent"
-                                    android:layout_height="match_parent"
-                                    android:scaleType="centerCrop"
-                                    android:src="@drawable/placeholder" />
+                            <ImageView
+                                android:id="@+id/nameCheckTick"
+                                android:layout_width="14dp"
+                                android:layout_height="14dp"
+                                android:layout_marginEnd="8dp"
+                                android:src="@drawable/ic_check_white"
+                                android:visibility="gone" />
 
-                            </androidx.cardview.widget.CardView>
+                            <TextView
+                                android:id="@+id/nameCheckTv"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:ellipsize="end"
+                                android:fontFamily="@font/hind_siliguri_semibold"
+                                android:gravity="center"
+                                android:singleLine="true"
+                                android:text="আপনার গেম আইডির নাম চেক করুন"
+                                android:textColor="#6B7280"
+                                android:textSize="14sp" />
+
+                            <TextView
+                                android:id="@+id/nameCheckLevel"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="6dp"
+                                android:alpha="0.8"
+                                android:fontFamily="@font/hind_siliguri_semibold"
+                                android:textColor="@color/white"
+                                android:textSize="14sp"
+                                android:visibility="gone" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- 3. Select one option -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:background="@drawable/bg_card_r6"
+                    android:orientation="vertical">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:paddingStart="12dp"
+                        android:paddingEnd="12dp">
+
+                        <TextView style="@style/StepCircle" android:text="3" />
+                        <TextView style="@style/StepTitle" android:text="Select one option" />
+                    </LinearLayout>
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:background="#E5E7EB" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="12dp">
+
+                        <TextView
+                            android:id="@+id/noMethodTv"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="16dp"
+                            android:background="@drawable/bg_dashed_gray"
+                            android:fontFamily="@font/hind_siliguri"
+                            android:gravity="center"
+                            android:paddingStart="16dp"
+                            android:paddingTop="20dp"
+                            android:paddingEnd="16dp"
+                            android:paddingBottom="20dp"
+                            android:text="এই মুহূর্তে কোনো পেমেন্ট মেথড চালু নেই। সাপোর্টে যোগাযোগ করুন।"
+                            android:textColor="#6B7280"
+                            android:textSize="12sp"
+                            android:visibility="gone" />
+
+                        <!-- Manual Pay option card (always the active one in the app) -->
+                        <FrameLayout
+                            android:id="@+id/payOption"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="16dp"
+                            android:background="@drawable/bg_pay_option_active"
+                            android:elevation="2dp">
 
                             <LinearLayout
                                 android:layout_width="match_parent"
-                                android:layout_height="match_parent"
-                                android:layout_gravity="center"
-                                android:layout_marginStart="@dimen/_8sdp"
-                                android:layout_marginTop="@dimen/_8sdp"
-                                android:layout_marginEnd="@dimen/_8sdp"
-                                android:layout_marginBottom="@dimen/_8sdp"
+                                android:layout_height="wrap_content"
+                                android:orientation="vertical">
+
+                                <ImageView
+                                    android:id="@+id/payOptionIcon"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="80dp"
+                                    android:padding="12dp"
+                                    android:scaleType="fitCenter" />
+
+                                <TextView
+                                    android:id="@+id/payOptionTitle"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginStart="1dp"
+                                    android:layout_marginEnd="1dp"
+                                    android:layout_marginBottom="1dp"
+                                    android:background="#F3F4F6"
+                                    android:fontFamily="@font/hind_siliguri_bold"
+                                    android:gravity="center"
+                                    android:paddingTop="6dp"
+                                    android:paddingBottom="6dp"
+                                    android:singleLine="true"
+                                    android:textColor="#374151"
+                                    android:textSize="12sp" />
+                            </LinearLayout>
+
+                            <FrameLayout
+                                android:layout_width="24dp"
+                                android:layout_height="24dp"
+                                android:background="@drawable/bg_corner_check">
+
+                                <ImageView
+                                    android:layout_width="14dp"
+                                    android:layout_height="14dp"
+                                    android:layout_gravity="center"
+                                    android:src="@drawable/ic_check_white" />
+                            </FrameLayout>
+                        </FrameLayout>
+
+                        <!-- Shown until a package is picked -->
+                        <LinearLayout
+                            android:id="@+id/pickPackageBox"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="16dp"
+                            android:background="@drawable/bg_amber_box"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal"
+                            android:paddingStart="12dp"
+                            android:paddingTop="16dp"
+                            android:paddingEnd="12dp"
+                            android:paddingBottom="16dp">
+
+                            <FrameLayout
+                                android:layout_width="36dp"
+                                android:layout_height="36dp"
+                                android:background="@drawable/bg_amber_circle">
+
+                                <ImageView
+                                    android:layout_width="20dp"
+                                    android:layout_height="20dp"
+                                    android:layout_gravity="center"
+                                    android:src="@drawable/ic_warning_white" />
+                            </FrameLayout>
+
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="12dp"
                                 android:layout_weight="1"
-                                android:gravity="center"
                                 android:orientation="vertical">
 
                                 <TextView
-                                    android:id="@+id/slugTv"
-                                    android:layout_width="match_parent"
+                                    android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-                                    android:maxLines="2"
-                                    android:fontFamily="@font/montserrat_semibold"
-                                    android:text="Free Fire Top Up Bangladesh"
-                                    android:textColor="@color/black"
-                                    android:textSize="@dimen/_11sdp" />
+                                    android:fontFamily="@font/hind_siliguri_bold"
+                                    android:text="আগে একটি প্যাকেজ সিলেক্ট করুন"
+                                    android:textColor="#92400E"
+                                    android:textSize="14sp" />
 
                                 <TextView
-                                    android:id="@+id/serverTv"
-                                    android:layout_width="match_parent"
+                                    android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-                                    android:layout_marginTop="@dimen/_5sdp"
-                                    android:fontFamily="@font/montserrat"
-                                    android:text="শুধু মাত্র বাংলাদেশ সার্ভারে"
-                                    android:maxLines="2"
-                                    android:textColor="@color/black"
-                                    android:textSize="@dimen/_10sdp" />
-
+                                    android:fontFamily="@font/hind_siliguri"
+                                    android:text="উপরের &quot;Select Recharge&quot; থেকে প্যাকেজ বেছে নিলে বিকাশ, নগদ, রকেট পেমেন্টের তথ্য এখানে দেখাবে।"
+                                    android:textColor="#B45309"
+                                    android:textSize="12sp" />
                             </LinearLayout>
-
                         </LinearLayout>
 
-                    </androidx.cardview.widget.CardView>
-
-                    <androidx.cardview.widget.CardView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="@dimen/_12sdp"
-                        android:layout_marginTop="@dimen/_12sdp"
-                        android:layout_marginEnd="@dimen/_12sdp"
-                        app:cardBackgroundColor="@color/white"
-                        app:cardCornerRadius="@dimen/_8sdp">
-
+                        <!-- Shown once a package is picked -->
                         <LinearLayout
+                            android:id="@+id/hideLayout"
                             android:layout_width="match_parent"
-                            android:layout_height="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="16dp"
                             android:orientation="vertical"
-                            android:padding="@dimen/_5sdp">
-
-                            <TextView
-                                android:id="@+id/nameTv"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_marginStart="@dimen/_8sdp"
-                                android:layout_marginTop="@dimen/_8sdp"
-                                android:layout_marginEnd="@dimen/_8sdp"
-                                android:fontFamily="@font/montserrat_semibold"
-                                android:text="Player ID লিখুন"
-                                android:textColor="@color/black"
-                                android:textSize="@dimen/_12sdp" />
-
-                            <com.google.android.material.textfield.TextInputEditText
-                                android:id="@+id/playerIdEd"
-                                android:layout_width="match_parent"
-                                android:layout_height="@dimen/_40sdp"
-                                android:layout_marginStart="@dimen/_8sdp"
-                                android:layout_marginTop="@dimen/_5sdp"
-                                android:layout_marginEnd="@dimen/_8sdp"
-                                android:layout_marginBottom="@dimen/_8sdp"
-                                android:background="@drawable/bg_normal"
-                                android:fontFamily="@font/montserrat"
-                                android:hint="Enter your player id"
-                                android:paddingStart="@dimen/_8sdp"
-                                android:textColor="@color/black"
-                                android:textColorHint="@color/grey_font"
-                                android:textSize="@dimen/_11sdp" />
-
-                        </LinearLayout>
-
-                    </androidx.cardview.widget.CardView>
-
-                    <androidx.cardview.widget.CardView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="@dimen/_12sdp"
-                        android:layout_marginTop="@dimen/_12sdp"
-                        android:layout_marginEnd="@dimen/_12sdp"
-                        app:cardBackgroundColor="@color/white"
-                        app:cardCornerRadius="@dimen/_8sdp">
-
-                        <LinearLayout
-                            android:layout_width="match_parent"
-                            android:layout_height="match_parent"
-                            android:orientation="vertical"
-                            android:padding="@dimen/_5sdp">
-
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_marginStart="@dimen/_8sdp"
-                                android:layout_marginTop="@dimen/_8sdp"
-                                android:layout_marginEnd="@dimen/_8sdp"
-                                android:fontFamily="@font/montserrat_semibold"
-                                android:text="২. প্যাকেজ নির্বাচন করুন"
-                                android:textColor="@color/black"
-                                android:textSize="@dimen/_12sdp" />
-
-                            <androidx.recyclerview.widget.RecyclerView
-                                android:id="@+id/priceRv"
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:layout_marginStart="@dimen/_8sdp"
-                                android:layout_marginTop="@dimen/_5sdp"
-                                android:layout_marginEnd="@dimen/_8sdp"
-                                android:layout_marginBottom="@dimen/_8sdp" />
-
-                        </LinearLayout>
-
-                    </androidx.cardview.widget.CardView>
-
-                    <androidx.cardview.widget.CardView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="@dimen/_12sdp"
-                        android:layout_marginTop="@dimen/_12sdp"
-                        android:layout_marginEnd="@dimen/_12sdp"
-                        android:paddingBottom="@dimen/_8sdp"
-                        app:cardBackgroundColor="@color/white"
-                        app:cardCornerRadius="@dimen/_8sdp">
-
-                        <LinearLayout
-                            android:layout_width="match_parent"
-                            android:layout_height="match_parent"
-                            android:orientation="vertical"
-                            android:padding="@dimen/_5sdp">
-
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_marginStart="@dimen/_8sdp"
-                                android:layout_marginTop="@dimen/_8sdp"
-                                android:layout_marginEnd="@dimen/_8sdp"
-                                android:fontFamily="@font/montserrat_semibold"
-                                android:text="৩. পেমেন্ট পদ্ধতি নির্বাচন করুন"
-                                android:textColor="@color/black"
-                                android:textSize="@dimen/_12sdp" />
-
-                            <androidx.recyclerview.widget.RecyclerView
-                                android:id="@+id/paymentRv"
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:padding="@dimen/_8sdp"
-                                />
+                            android:visibility="gone">
 
                             <LinearLayout
-                                android:id="@+id/hideLayout"
+                                android:id="@+id/methodRow"
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
-                                android:orientation="vertical"
-                                android:visibility="gone">
+                                android:orientation="horizontal" />
 
-                                <TextView
-                                    android:id="@+id/numberTv"
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:layout_marginStart="@dimen/_8sdp"
-                                    android:layout_marginTop="@dimen/_5sdp"
-                                    android:drawableEnd="@drawable/copy_all_24dp_2e2a5d_fill0_wght400_grad0_opsz24"
-                                    android:drawablePadding="@dimen/_8sdp"
-                                    android:fontFamily="@font/montserrat_semibold"
-                                    android:text="Bkash number: 01857321696"
-                                    android:textColor="@color/black"
-                                    android:textSize="@dimen/_11sdp" />
+                            <!-- Payment number card: tint/border set per method in code -->
+                            <LinearLayout
+                                android:id="@+id/numberCard"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="12dp"
+                                android:orientation="vertical">
 
-                                <TextView
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:layout_marginStart="@dimen/_8sdp"
-                                    android:layout_marginTop="@dimen/_5sdp"
-                                    android:layout_marginEnd="@dimen/_8sdp"
-                                    android:fontFamily="@font/montserrat"
-                                    android:text="উপরে দেওয়া আমাদের নাম্বারটি কপি করে সেন্ড মানি করুন এবং নিচের বক্সের ট্রানজেকশন আইডি সাবমিট করে অর্ডার করে দিন"
-                                    android:textColor="@color/black"
-                                    android:textSize="@dimen/_10sdp" />
-
-
-                                <TextView
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:layout_marginStart="@dimen/_8sdp"
-                                    android:layout_marginTop="@dimen/_8sdp"
-                                    android:layout_marginEnd="@dimen/_8sdp"
-                                    android:fontFamily="@font/montserrat_semibold"
-                                    android:text="Transaction ID লিখুন"
-                                    android:textColor="@color/black"
-                                    android:textSize="@dimen/_12sdp" />
-
-                                <com.google.android.material.textfield.TextInputEditText
-                                    android:id="@+id/transEd"
+                                <LinearLayout
+                                    android:id="@+id/numberCardHeader"
                                     android:layout_width="match_parent"
-                                    android:layout_height="@dimen/_40sdp"
-                                    android:layout_marginStart="@dimen/_8sdp"
-                                    android:layout_marginTop="@dimen/_5sdp"
-                                    android:layout_marginEnd="@dimen/_8sdp"
-                                    android:layout_marginBottom="@dimen/_8sdp"
-                                    android:background="@drawable/bg_normal"
-                                    android:fontFamily="@font/montserrat"
-                                    android:hint="Enter transaction id"
-                                    android:paddingStart="@dimen/_8sdp"
-                                    android:textColor="@color/black"
-                                    android:textColorHint="@color/grey_font"
-                                    android:textSize="@dimen/_11sdp" />
-
-                                <TextView
-                                    android:id="@+id/payNmberTv"
-                                    android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-                                    android:layout_marginStart="@dimen/_8sdp"
-                                    android:layout_marginTop="@dimen/_5sdp"
-                                    android:layout_marginEnd="@dimen/_8sdp"
-                                    android:fontFamily="@font/montserrat_semibold"
-                                    android:text="Payment Number লিখুন"
-                                    android:textColor="@color/black"
-                                    android:textSize="@dimen/_12sdp"
-                                    android:visibility="gone" />
+                                    android:gravity="center_vertical"
+                                    android:orientation="horizontal"
+                                    android:paddingStart="12dp"
+                                    android:paddingTop="8dp"
+                                    android:paddingEnd="12dp"
+                                    android:paddingBottom="8dp">
 
-                                <com.google.android.material.textfield.TextInputEditText
-                                    android:id="@+id/numberEd"
+                                    <ImageView
+                                        android:id="@+id/numberCardIcon"
+                                        android:layout_width="20dp"
+                                        android:layout_height="20dp" />
+
+                                    <TextView
+                                        android:id="@+id/numberCardTitle"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:layout_marginStart="8dp"
+                                        android:fontFamily="@font/hind_siliguri_bold"
+                                        android:textSize="12sp" />
+                                </LinearLayout>
+
+                                <LinearLayout
+                                    android:id="@+id/numberRow"
                                     android:layout_width="match_parent"
-                                    android:layout_height="@dimen/_40sdp"
-                                    android:layout_marginStart="@dimen/_8sdp"
-                                    android:layout_marginTop="@dimen/_5sdp"
-                                    android:layout_marginEnd="@dimen/_8sdp"
-                                    android:layout_marginBottom="@dimen/_8sdp"
-                                    android:background="@drawable/bg_normal"
-                                    android:fontFamily="@font/montserrat"
-                                    android:hint="Enter payment number"
-                                    android:inputType="number"
-                                    android:paddingStart="@dimen/_8sdp"
-                                    android:textColor="@color/black"
-                                    android:textColorHint="@color/grey_font"
-                                    android:textSize="@dimen/_11sdp"
-                                    android:visibility="gone" />
+                                    android:layout_height="wrap_content"
+                                    android:background="?attr/selectableItemBackground"
+                                    android:gravity="center_vertical"
+                                    android:orientation="horizontal"
+                                    android:paddingStart="12dp"
+                                    android:paddingTop="12dp"
+                                    android:paddingEnd="12dp"
+                                    android:paddingBottom="12dp">
 
+                                    <TextView
+                                        android:id="@+id/numberTv"
+                                        android:layout_width="0dp"
+                                        android:layout_height="wrap_content"
+                                        android:layout_weight="1"
+                                        android:fontFamily="monospace"
+                                        android:letterSpacing="0.05"
+                                        android:textColor="@color/navy"
+                                        android:textSize="18sp"
+                                        android:textStyle="bold" />
+
+                                    <LinearLayout
+                                        android:id="@+id/copyBtn"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:gravity="center_vertical"
+                                        android:orientation="horizontal"
+                                        android:paddingStart="12dp"
+                                        android:paddingTop="6dp"
+                                        android:paddingEnd="12dp"
+                                        android:paddingBottom="6dp">
+
+                                        <ImageView
+                                            android:id="@+id/copyIcon"
+                                            android:layout_width="14dp"
+                                            android:layout_height="14dp"
+                                            android:src="@drawable/ic_copy" />
+
+                                        <TextView
+                                            android:id="@+id/copyLabel"
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="wrap_content"
+                                            android:layout_marginStart="6dp"
+                                            android:fontFamily="@font/hind_siliguri_bold"
+                                            android:text="কপি করুন"
+                                            android:textColor="@color/white"
+                                            android:textSize="12sp" />
+                                    </LinearLayout>
+                                </LinearLayout>
+
+                                <!-- bKash below the admin's minimum: warning replaces the number -->
+                                <LinearLayout
+                                    android:id="@+id/warningRow"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:background="@color/white"
+                                    android:orientation="horizontal"
+                                    android:paddingStart="12dp"
+                                    android:paddingTop="12dp"
+                                    android:paddingEnd="12dp"
+                                    android:paddingBottom="12dp"
+                                    android:visibility="gone">
+
+                                    <ImageView
+                                        android:layout_width="16dp"
+                                        android:layout_height="16dp"
+                                        android:layout_marginTop="2dp"
+                                        android:src="@drawable/ic_alert_amber" />
+
+                                    <TextView
+                                        android:id="@+id/warningTv"
+                                        android:layout_width="0dp"
+                                        android:layout_height="wrap_content"
+                                        android:layout_marginStart="8dp"
+                                        android:layout_weight="1"
+                                        android:fontFamily="@font/hind_siliguri_semibold"
+                                        android:lineSpacingExtra="2dp"
+                                        android:textColor="#92400E"
+                                        android:textSize="14sp" />
+                                </LinearLayout>
                             </LinearLayout>
 
+                            <TextView
+                                android:id="@+id/sendMoneyHint"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="6dp"
+                                android:fontFamily="@font/hind_siliguri"
+                                android:text="উপরের নাম্বারে টাকা Send Money করে নিচে ট্রানজেকশন আইডি দিন।"
+                                android:textColor="#6B7280"
+                                android:textSize="12sp" />
 
+                            <EditText
+                                android:id="@+id/transEd"
+                                style="@style/FieldInput"
+                                android:layout_marginTop="12dp"
+                                android:hint="Transaction ID"
+                                android:importantForAutofill="no"
+                                android:inputType="textNoSuggestions|textVisiblePassword" />
                         </LinearLayout>
 
-                    </androidx.cardview.widget.CardView>
+                        <TextView
+                            android:id="@+id/needAmountTv"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="4dp"
+                            android:fontFamily="@font/hind_siliguri"
+                            android:textColor="#1F2937"
+                            android:textSize="14sp" />
 
-                    <androidx.appcompat.widget.AppCompatButton
-                        android:id="@+id/submitBtn"
-                        android:layout_width="match_parent"
-                        android:layout_height="@dimen/_45sdp"
-                        android:layout_marginStart="@dimen/_12sdp"
-                        android:layout_marginTop="@dimen/_16sdp"
-                        android:layout_marginEnd="@dimen/_12sdp"
-                        android:layout_marginBottom="@dimen/_16sdp"
-                        android:background="@drawable/bg_btn"
-                        android:backgroundTint="#4CAF50"
-                        android:fontFamily="@font/montserrat"
-                        android:text="Submit order"
-                        android:textColor="@color/white"
-                        android:textSize="@dimen/_10sdp" />
+                        <TextView
+                            android:id="@+id/stockOutTv"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="12dp"
+                            android:fontFamily="@font/hind_siliguri_semibold"
+                            android:text="এই প্রোডাক্টটি বর্তমানে Stock Out, এখন অর্ডার করা যাবে না।"
+                            android:textColor="#DC2626"
+                            android:textSize="14sp"
+                            android:visibility="gone" />
 
-
+                        <androidx.appcompat.widget.AppCompatButton
+                            android:id="@+id/submitBtn"
+                            android:layout_width="match_parent"
+                            android:layout_height="42dp"
+                            android:background="@drawable/bg_btn_primary"
+                            android:fontFamily="@font/hind_siliguri_bold"
+                            android:stateListAnimator="@null"
+                            android:text="অর্ডার করুন"
+                            android:textAllCaps="false"
+                            android:textColor="@color/white"
+                            android:textSize="16sp" />
+                    </LinearLayout>
                 </LinearLayout>
 
-            </androidx.core.widget.NestedScrollView>
+                <!-- Rules & Conditions -->
+                <LinearLayout
+                    android:id="@+id/rulesCard"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:background="@drawable/bg_card_r12"
+                    android:elevation="1dp"
+                    android:orientation="vertical"
+                    android:visibility="gone">
 
-        </androidx.constraintlayout.widget.ConstraintLayout>
-    </RelativeLayout>
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_margin="1dp"
+                        android:background="@drawable/bg_rules_header"
+                        android:fontFamily="@font/hind_siliguri_semibold"
+                        android:paddingStart="12dp"
+                        android:paddingTop="8dp"
+                        android:paddingEnd="12dp"
+                        android:paddingBottom="8dp"
+                        android:text="Rules &amp; Conditions"
+                        android:textColor="#1F2937"
+                        android:textSize="14sp" />
 
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:background="#E5E7EB" />
 
+                    <TextView
+                        android:id="@+id/rulesTv"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/hind_siliguri"
+                        android:lineSpacingExtra="6dp"
+                        android:padding="12dp"
+                        android:textColor="#374151"
+                        android:textSize="14sp" />
+                </LinearLayout>
+
+                <!-- Reviews (read-only in the app) -->
+                <LinearLayout
+                    android:id="@+id/reviewsCard"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="24dp"
+                    android:background="@drawable/bg_card_r12"
+                    android:orientation="vertical"
+                    android:padding="20dp"
+                    android:visibility="gone">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="16dp"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:fontFamily="@font/hind_siliguri_bold"
+                            android:text="Reviews"
+                            android:textColor="#111827"
+                            android:textSize="18sp" />
+
+                        <TextView
+                            android:id="@+id/reviewAvg"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/hind_siliguri_bold"
+                            android:textColor="@color/navy"
+                            android:textSize="20sp" />
+
+                        <LinearLayout
+                            android:id="@+id/reviewAvgStars"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="6dp"
+                            android:orientation="horizontal" />
+
+                        <TextView
+                            android:id="@+id/reviewCount"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="6dp"
+                            android:fontFamily="@font/hind_siliguri"
+                            android:textColor="#6B7280"
+                            android:textSize="14sp" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/reviewsList"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical" />
+                </LinearLayout>
+            </LinearLayout>
+        </FrameLayout>
+    </androidx.core.widget.NestedScrollView>
 </androidx.constraintlayout.widget.ConstraintLayout>

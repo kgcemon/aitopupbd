@@ -2,12 +2,21 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
-    <color name="main_bg">#f9f9f9</color>
-    <color name="parent_color">#2e2a5d</color>
 
-    <color name="green">#4CAF50</color>
-    <color name="yellow">#FFC107</color>
-    <color name="aas">#2196F3</color>
-    <color name="red">#F44336</color>
+    <!-- GamezoBD web palette (gamezobd.com globals.css) -->
+    <color name="main_bg">#F1F6FF</color>
+    <color name="parent_color">#1D63E0</color>
+    <color name="primary_dark">#1650C2</color>
+    <color name="primary_50">#EEF5FF</color>
+    <color name="primary_100">#D9E8FF</color>
+    <color name="navy">#0B1F5C</color>
+    <color name="cyan">#29B6F6</color>
+    <color name="hairline">#E3E6ED</color>
+    <color name="grey_font">#9CA3AF</color>
+    <color name="text_muted">#6B7280</color>
 
+    <color name="green">#16A34A</color>
+    <color name="yellow">#F59E0B</color>
+    <color name="aas">#1D63E0</color>
+    <color name="red">#DC2626</color>
 </resources>
